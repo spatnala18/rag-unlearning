@@ -5,7 +5,7 @@
     },
     "api_key_info":{
         "api_keys":[
-            "Your huggingface token here"
+            "YOUR_HF_TOKEN_HERE"
         ],
         "api_key_use": 0
     },

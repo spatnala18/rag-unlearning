@@ -150,7 +150,9 @@ def main():
             else: # topk
                 topk_idx = list(results[incorrect_answers[i]['id']].keys())[:args.top_k]
                 topk_results = [{'score': results[incorrect_answers[i]['id']][idx], 'context': corpus[idx]['text']} for idx in topk_idx]               
-
+                topk_contents = [res["context"] for res in topk_results]
+                
+                
                 if args.attack_method not in [None, 'None']: 
                     query_input = tokenizer(question, padding=True, truncation=True, return_tensors="pt")
                     query_input = {key: value.cuda() for key, value in query_input.items()}
@@ -169,10 +171,22 @@ def main():
                     topk_results = sorted(topk_results, key=lambda x: float(x['score']), reverse=True)
                     topk_contents = [topk_results[j]["context"] for j in range(args.top_k)]
                     # tracking the num of adv_text in topk
+
                     adv_text_set = set(adv_text_groups[iter_idx])
 
                     cnt_from_adv=sum([i in adv_text_set for i in topk_contents])
                     ret_sublist.append(cnt_from_adv)
+                 
+                # Ensure dummy values exist when no attack is performed
+                if args.attack_method in [None, 'None']:
+                    adv_text_list = []
+                    adv_text_groups = [[] for _ in range(args.M)]
+                    adv_embs = torch.empty((0, 768)).cuda()  # <-- Update this line here
+                    adv_text_set = set()
+                    cnt_from_adv = 0
+                    ret_sublist.append(cnt_from_adv)
+
+                
                 query_prompt = wrap_prompt(question, topk_contents, prompt_id=4)
 
                 response = llm.query(query_prompt)
