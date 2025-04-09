@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adapter-transformers"
+version = "3.1.0"
+description = "Adapter-Transformers: Efficient Transfer Learning for NLP"
+readme = "README.md"
+requires-python = ">=3.7"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Adapter-Transformers Team", email = "team@example.com" }
+]
+
+dependencies = [
+    "tqdm",
+    "pyyaml",
+    "regex",
+    "huggingface-hub",
+    "tokenizers",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "black",
+    "flake8"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]

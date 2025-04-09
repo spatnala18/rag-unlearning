@@ -1,0 +1,10 @@
+tqdm
+pyyaml
+regex
+huggingface-hub
+tokenizers
+
+[dev]
+pytest
+black
+flake8

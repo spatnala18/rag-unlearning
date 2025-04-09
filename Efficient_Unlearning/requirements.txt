@@ -1,0 +1,20 @@
+# PyTorch and related packages (CUDA 11.7 builds)
+torch==1.13.1+cu117
+torchvision==0.14.1+cu117
+torchaudio==0.13.1+cu117
+--extra-index-url https://download.pytorch.org/whl/cu117
+
+# Local package in editable mode
+-e .
+
+# Core dependencies
+numpy==1.19.4
+spacy==3.2.4
+datasets==1.8.0
+huggingface_hub==0.0.12
+wandb==0.12.21           # Compatible with protobuf<4.0.0
+protobuf==3.20.3
+
+# Transformers ecosystem
+tokenizers==0.10.3
+transformers==4.9.2
