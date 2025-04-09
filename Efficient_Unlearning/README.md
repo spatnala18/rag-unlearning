@@ -32,16 +32,11 @@ pip install wandb
 ```
 
 ### Angela's commands
-Move the setup.py file from `/src/models` to the home directory of the project 
 ```
-conda install mpi4py
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu117
-pip install -e .
-pip install spacy==3.2.4
-pip install datasets==1.8.0 
-pip install huggingface_hub==0.4.0 
-pip install wandb
-```
+  conda env create -f environment.yml
+  conda activate unlearn
+  pip install -r requirements.txt
+ ```
 
 ### 🧠 Single Unlearn
 
