@@ -31,9 +31,7 @@ dataset = load_dataset("llmunlearn/unlearn_dataset", name="arxiv", split="forget
 ## ✈️ How to run
 ### Environment Setup
 ```
-git clone https://github.com/yaojin17/Unlearning_LLM.git
 cd Unlearning_LLM
-~~conda install pytorch torchvision torchaudio cudatoolkit=11.8 -c pytorch~~
 pip install -e .
 pip install -r requirements.txt
 
