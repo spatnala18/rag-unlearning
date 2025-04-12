@@ -1,0 +1,21 @@
+# Core PyTorch + CUDA 11.8 (recommended pip wheels)
+--extra-index-url https://download.pytorch.org/whl/cu118
+
+torch==2.2.2+cu118
+torchvision==0.17.2+cu118
+torchaudio==2.2.2+cu118
+
+accelerate
+apex
+datasets==2.17.1
+evaluate
+matplotlib
+numpy<2
+pandas
+scikit_learn
+sentencepiece
+setuptools
+torch
+tqdm
+transformers==4.36.0
+wandb
